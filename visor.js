@@ -1,6 +1,6 @@
 // Visor de imágenes a pantalla completa. Sin él, los enlaces abren la imagen directamente.
 {
-  const fotos = [...document.querySelectorAll('.galeria a, .composicion a'), ...document.querySelectorAll('.lateral')];
+  const fotos = [...document.querySelectorAll('.galeria a, .composicion a, .ventanas a'), ...document.querySelectorAll('.lateral')];
   if (fotos.length && window.HTMLDialogElement) {
     const d = document.createElement('dialog');
     d.setAttribute('aria-label', 'Visor de imágenes');

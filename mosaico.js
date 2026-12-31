@@ -5,10 +5,11 @@ document.querySelectorAll('.galeria').forEach(galeria => {
   const sola = fotos.map(a => a.classList.contains('sola'));
   const n = fotos.length;
   if (n < 2) { galeria.classList.add('unica'); return; }
-  const fijas = parseInt(galeria.dataset.fila) || 0; // fotos por fila, si se han fijado
-  // las filas fijas se cuentan a partir de la última foto que va sola
-  const base = [0];
-  for (let i = 1; i <= n; i++) base[i] = sola[i - 1] ? i : base[i - 1];
+  // filas fijadas de antemano (data-filas="3,2,3"): por cada foto que cierra fila, dónde empieza esa fila
+  const fijas = {};
+  let fin = 0;
+  if (galeria.dataset.filas) for (const q of galeria.dataset.filas.split(',')) { fijas[fin + Number(q)] = fin; fin += Number(q); }
+  const fijadas = fin === n;
   let anterior = 0;
 
   const repartir = () => {
@@ -22,13 +23,11 @@ document.querySelectorAll('.galeria').forEach(galeria => {
 
     // Busca la división en filas cuyas alturas se acercan más a la ideal.
     const coste = [0], corte = [0];
-    for (let j = 1; j <= n; j++) {
+    for (let j = 1; j <= n && !fijadas; j++) {
       coste[j] = Infinity;
       for (let i = j - 1, suma = 0; i >= 0; i--) {
         if (i < j - 1 && (sola[i] || sola[j - 1])) break;
         suma += r[i];
-        if (fijas && j - i > fijas) break;
-        if (fijas && !sola[i] && (j - i < fijas && j < n && !sola[j] || (i - base[i]) % fijas)) continue;
         const h = (ancho - hueco * (j - i - 1) - borde * (j - i)) / suma;
         const c = coste[i] + Math.log(h / ideal) ** 2;
         if (c < coste[j]) { coste[j] = c; corte[j] = i; }
@@ -36,8 +35,9 @@ document.querySelectorAll('.galeria').forEach(galeria => {
       }
     }
     // Anchos en proporción a la fila: si la ventana cambia, la fila sigue llena.
-    for (let j = n; j > 0; j = corte[j]) {
-      const i = corte[j];
+    const inicio = fijadas ? fijas : corte;
+    for (let j = n; j > 0; j = inicio[j]) {
+      const i = inicio[j];
       const suma = r.slice(i, j).reduce((x, y) => x + y, 0);
       for (let k = i; k < j; k++) {
         fotos[k].style.width = `calc((100% - ${hueco * (j - i - 1) + borde * (j - i)}px) * ${(r[k] / suma).toFixed(6)} + ${borde - 0.05}px)`;
