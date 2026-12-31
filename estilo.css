@@ -154,3 +154,5 @@ dialog button:focus-visible{outline-color:#fff;outline-offset:-3px}
 .video.final{margin:clamp(40px,5vw,84px) 0 0}.video.final figcaption{position:static;width:100%;max-width:max(320px,calc(88vh*16/9));margin:14px auto 0;padding:0;color:var(--gris);font-size:15px;line-height:1.5;text-align:left}.video.final cite{font-style:italic}
 .grupo .sub{font-size:clamp(17px,1.2vw,21px);font-weight:400;line-height:1.3;padding:clamp(40px,5vw,84px) var(--m) 16px}.titulo+.grupo .sub{padding-top:clamp(12px,1.5vw,24px)}.grupo .video.final{margin:0 0 clamp(28px,3.4vw,56px)}
 section.grupo{margin:0;padding:0;border:0;max-width:none}
+/* página de error */
+.perdida{min-height:52vh;align-content:center}.perdida h1{font-size:clamp(26px,2.8vw,40px);margin-bottom:18px}.perdida p{margin:0 0 .8em}
